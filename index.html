@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Prompt Master Bundle - 500+ Premium AI Prompts</title>
+  <script src="https://js.stripe.com/v3/"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -30,9 +31,9 @@
     .signup-section { background: rgba(124, 58, 237, 0.1); border: 1px solid var(--primary); border-radius: 1rem; padding: 2rem; margin: 2rem 0; text-align: center; }
     .signup-section h2 { margin-bottom: 1rem; }
     .signup-form { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
-    .signup-form input { padding: 0.75rem 1rem; border-radius: 50px; border: 1px solid var(--border); background: var(--bg); color: white; font-size: 1rem; min-width: 250px; }
-    .signup-form button { padding: 0.75rem 2rem; border-radius: 50px; border: none; background: var(--accent); color: var(--dark); font-weight: 700; cursor: pointer; font-size: 1rem; }
-    .signup-form button:hover { transform: scale(1.05); }
+    .signup-form input { padding: 0.75rem 1rem; border-radius: 50px; border: 1px solid #334155; background: #1e293b; color: white; font-size: 1rem; min-width: 250px; }
+    .signup-form button { padding: 0.75rem 2rem; border-radius: 50px; border: none; background: var(--primary); color: white; font-weight: 700; cursor: pointer; font-size: 1rem; }
+    .signup-form button:hover { background: var(--primary-dark); }
     
     /* Price */
     .price-section { text-align: center; padding: 2rem; background: rgba(124, 58, 237, 0.1); border-radius: 1rem; margin: 2rem 0; border: 1px solid var(--primary); }
@@ -40,8 +41,9 @@
     .price .original { text-decoration: line-through; color: var(--gray); font-size: 1.5rem; }
     .price .current { color: var(--green); }
     .price .currency { font-size: 1.5rem; vertical-align: super; }
-    .cta { display: inline-block; background: var(--accent); color: var(--dark); font-weight: 700; padding: 1rem 3rem; border-radius: 50px; text-decoration: none; font-size: 1.25rem; margin-top: 1rem; transition: transform 0.2s; }
+    .cta { display: inline-block; background: var(--accent); color: var(--dark); font-weight: 700; padding: 1rem 3rem; border-radius: 50px; text-decoration: none; font-size: 1.25rem; margin-top: 1rem; transition: transform 0.2s; border: none; cursor: pointer; }
     .cta:hover { transform: scale(1.05); }
+    .cta:disabled { opacity: 0.6; cursor: not-allowed; }
     .guarantee { color: var(--gray); font-size: 0.875rem; margin-top: 1rem; }
     
     /* Features */
@@ -78,6 +80,10 @@
     /* Footer */
     footer { text-align: center; padding: 2rem; color: var(--gray); border-top: 1px solid #334155; margin-top: 3rem; }
     
+    /* Loading */
+    .spinner { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: white; animation: spin 1s ease-in-out infinite; margin-right: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
     @media (max-width: 600px) {
       .hero h1 { font-size: 2rem; }
       .price { font-size: 3rem; }
@@ -91,12 +97,11 @@
       <h1>Unlock AI's Full Power with<br><span>500+ Premium Prompts</span></h1>
       <p class="subtitle">Transform generic outputs into exceptional results. ChatGPT, Claude & Midjourney prompts that actually work.</p>
       
-      <!-- Email Signup Section -->
+      <!-- Email Signup -->
       <div class="signup-section">
         <h2>📬 Get Free Prompts Weekly!</h2>
-        <p style="color: var(--gray); margin-bottom: 1.5rem;">Join 2,000+ creators getting free AI prompts + early access to deals</p>
+        <p style="color: var(--gray); margin-bottom: 1.5rem;">Join creators getting free AI prompts + early access</p>
         
-        <!-- Replace YOUR_KIT_FORM_ACTION with your Kit form action URL -->
         <form class="signup-form" action="https://app.kit.com/forms/9179576/subscriptions" method="post" target="_blank">
           <input type="email" name="email_address" placeholder="Enter your email" required>
           <button type="submit">Join Free</button>
@@ -113,7 +118,7 @@
         <span class="original">$97</span><br>
         <span class="current"><span class="currency">$</span>27</span>
       </div>
-      <a href="#" class="cta">Download Now</a>
+      <button class="cta" id="buyBtn" onclick="buyNow()">Download Now</button>
       <p class="guarantee">30-Day Money-Back Guarantee</p>
     </div>
   </section>
@@ -125,12 +130,12 @@
         <div class="feature">
           <div class="feature-icon">⚡</div>
           <h3>Instant Results</h3>
-          <p>Copy, paste, and get professional results in seconds. No learning curve.</p>
+          <p>Copy, paste, and get professional results in seconds.</p>
         </div>
         <div class="feature">
           <div class="feature-icon">🎯</div>
           <h3>Proven & Tested</h3>
-          <p>Every prompt tested and refined for optimal output quality.</p>
+          <p>Every prompt tested and refined for optimal output.</p>
         </div>
         <div class="feature">
           <div class="feature-icon">📦</div>
@@ -140,7 +145,7 @@
         <div class="feature">
           <div class="feature-icon">♾️</div>
           <h3>Lifetime Updates</h3>
-          <p>Get all future prompt updates for free. Always current.</p>
+          <p>Get all future prompt updates for free.</p>
         </div>
       </div>
     </div>
@@ -185,15 +190,15 @@
       <h2>Frequently Asked Questions</h2>
       <div class="faq-item">
         <p class="faq-q">How do I receive the prompts?</p>
-        <p class="faq-a">Immediately after purchase, you'll get a PDF download link sent to your email.</p>
+        <p class="faq-a">Immediately after payment, you'll be redirected to download the PDF instantly.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Can I use these for client work?</p>
-        <p class="faq-a">Yes! The personal license allows use in client projects. See license for details.</p>
+        <p class="faq-a">Yes! The personal license allows use in client projects.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">Do I need ChatGPT Plus?</p>
-        <p class="faq-a">No, these prompts work with free ChatGPT too. Premium features work in both versions.</p>
+        <p class="faq-a">No, these prompts work with free ChatGPT too.</p>
       </div>
       <div class="faq-item">
         <p class="faq-q">What's the refund policy?</p>
@@ -208,7 +213,7 @@
         <span class="original">$97</span><br>
         <span class="current"><span class="currency">$</span>27</span>
       </div>
-      <a href="#" class="cta">Download Now</a>
+      <button class="cta" id="buyBtn2" onclick="buyNow()">Download Now</button>
       <p class="guarantee">30-Day Money-Back Guarantee • Instant Delivery</p>
     </div>
   </section>
@@ -216,5 +221,47 @@
   <footer>
     <p>© 2026 DigitalPromptCo. All rights reserved.</p>
   </footer>
+
+  <script>
+    // Your Stripe publishable key
+    const stripe = Stripe('pk_live_51T8kNjR1dvt8OFSB0QMzuzhPB5hivmIVSVzRZ3pH66MjIkE9Nk2WWev3Cc2uWgCpXG0EAfbjVo5fvOTDBteic89H00HLFr6uLG');
+    const productPriceId = 'prod_U6zFzWH1dcbtJC';
+
+    async function buyNow() {
+      const btn = document.getElementById('buyBtn');
+      const btn2 = document.getElementById('buyBtn2');
+      
+      // Show loading
+      btn.innerHTML = '<span class="spinner"></span>Processing...';
+      btn.disabled = true;
+      btn2.innerHTML = '<span class="spinner"></span>Processing...';
+      btn2.disabled = true;
+
+      try {
+        // Redirect to Stripe Checkout
+        const { error } = await stripe.redirectToCheckout({
+          lineItems: [{ price: productPriceId, quantity: 1 }],
+          mode: 'payment',
+          successUrl: window.location.origin + '/success.html',
+          cancelUrl: window.location.origin + '/cancel.html'
+        });
+
+        if (error) {
+          console.error('Stripe error:', error);
+          alert('Payment error: ' + error.message);
+          btn.innerHTML = 'Download Now';
+          btn.disabled = false;
+          btn2.innerHTML = 'Download Now';
+          btn2.disabled = false;
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        btn.innerHTML = 'Download Now';
+        btn.disabled = false;
+        btn2.innerHTML = 'Download Now';
+        btn2.disabled = false;
+      }
+    }
+  </script>
 </body>
 </html>
